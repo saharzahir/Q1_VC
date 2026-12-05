@@ -2,7 +2,7 @@
 
 This file documents how AI was used in this project, as required for DSC 180 (Piazza @129). It lists every prompt used to build the code and the report, and how the results were tested.
 
-**Tool:** Claude (Anthropic), in [the claude.ai app / Claude Code].
+**Tool:** Claude (Anthropic), in the Claude desktop app (Session 1) and Claude Code on the web (Sessions 2 onward).
 **Student:** Sahar Zahir · **Mentor:** Victor Minces
 
 ---
@@ -200,6 +200,190 @@ Claude's checks: the filter maths matched the browser's own filter exactly (0.00
 
 **How I tested it:**
 Me: merged the second pull request and reloaded the live site; [add what you tried after the one-minute test].
+
+### Session 8: Help filling in this AI-use log (Nov 7, 2026)
+**Chat:** "Frequency waveform synthesizer"
+
+**Prompt 1:**
+> would you be able to fill in something based on the work we've done, this doesn't have to do with changes to the application.
+
+**Prompt 2:**
+> Can you give me this in a copy paste ready format
+
+**What Claude produced:** A filled-in version of this log's template from the chat history: each prompt copied exactly, grouped into sessions, with what Claude produced and what Claude tested, and placeholders where only I knew what I had done. Then the same text as plain text, ready to paste into a document.
+
+**How I tested it:**
+Me: [e.g., read it against what I remembered doing and filled in the placeholders.]
+
+### Session 9: A simpler three-tab app, noise and fricatives, and a glass look (Nov 9, 2026)
+**Chat:** "Frequency waveform synthesizer"
+
+**Prompt 1:**
+> We have some additions to the website!
+>
+> Make your 2d vowel reconstruction to work as expected. You record vowels and attach them to a position, you reconstruct those vowels digitally in terms of their fundamental and harmonics, then you make it so when you click on a new position, the code interpolates the fundamental and harmonics based on the distance to the vowels you recorded.
+> Also, incorporate noise and a filter (in case you didn't) on your soundlab app (the first one we did). Then play by hand with the filter to try to recreate fricatives (shh, fff, jjj, sss).
+>
+> Do you have any questions before we move forward?
+
+**What Claude produced:** Before building, Claude asked five questions: what had not worked as expected, what to play exactly on a recorded vowel, whether to blend the harmonics by number or by the vowel's shape, what "jjj" meant, and whether to add fricative presets or leave them to be found by hand.
+
+**Prompt 2:**
+> 1. Go with the suggested
+> 2.  the jjj sound is supposed to be like a buzzing shhh and for the filters here maybe add a filter to the morph page too so its there for utilization. Also no preset
+> 3. I will make the video
+>
+>
+> Before we move forward I'm getting a little confused with the interface of the app. Is there any possible way we can start from scratch with the foundation we've built here and keep everything very simple, modern, and user friendly. This would require a new repository I assume. I still want to keep everything we've built so far but there is so much going on and to the naked eye it is very overwhelming. I also don't understand the "A" and "B" sections and why those are necessary. I want this application to be as simple as possible to use and clean to look at without being overwhelming.
+
+**What Claude produced:** An explanation of why sounds A and B existed (to compare two sounds) and a plan for a simpler app in the same repository: three tabs (Build, Voice, Morph), one sound at a time, and a "My sounds" shelf instead of A and B. Claude asked whether to keep the old version, whether the plan made sense, and whether to keep the gesture controls.
+
+**Prompt 3:**
+> Lets do it in the same repo, do the 3 tabs, but still keep the gesture controls because that is an important component of what we're building
+
+**What Claude produced:** The app rebuilt as a new main page, with the previous version kept unchanged in a `classic/` folder. It has three tabs. Build has the pitch, harmonic bars drawn by hand (with marks showing a recording's harmonics), a mode for typing any frequencies, noise (white or pink) sent through the filter for the fricatives (no presets), and the gesture controls (touch pad, phone tilt, camera). Voice records, rebuilds the recording from its pitch and harmonics automatically, compares Original / Rebuilt / Switch, changes pitch and downloads. Morph shows saved sounds as dots, each rebuilt digitally; clicking a new position blends pitch and harmonics by distance (by harmonic number by default, or by vowel shape), and noise and filter are also on this tab. A built-in "How to" guide covers every assignment.
+
+**Prompt 4:**
+> what can we do to make the app look more modern, or have a glass like look? It feels very cartoonish now
+
+**What Claude produced:** Two mock-ups of a glass look on the real app (light and dark), with the current look for comparison.
+
+**Prompt 5:**
+> both
+
+**What Claude produced:** The glass look in both themes, following the device's light or dark setting: a soft blurred background in the palette's colours instead of the drawn dunes, frosted see-through panels with a thin bright edge, frosted selected buttons, and harmonic bars and spectrum lines drawn with soft gradients and a glow.
+
+**Prompt 6:**
+> Ok we have an issue, I accidentally deleted two of the default sounds and they aren't coming back when I refresh. Also am I just supposed to record the fricatives in the voice section too?
+
+**What Claude produced:** A "Restore examples" button that appears whenever an example sound was deleted, and an Undo link after deleting any sound. Recording a sound with no clear pitch (like "shh") no longer switches off the noise and filter. Steps for recreating fricatives: record them in Voice, then shape noise with the filter in Build until it matches the recording's curve.
+
+**How I tested it:**
+Me: [e.g., merged the pull requests, tried the three tabs, recreated shh / fff / sss / jjj with noise and the filter, restored the examples.]
+Claude's checks: ran each version in a headless browser with a fake microphone playing synthetic test sounds, at desktop and phone widths, in light and dark mode. A 330 Hz test vowel was rebuilt at exactly 330 Hz. "Fit to my recording" found resonances at 712, 1170 and 2600 Hz on a test vowel whose true values were 700, 1200 and 2600 Hz. Pressing on a dot in Morph gave 100% of that sound. Deleted examples came back with Restore examples, Undo restored a deleted sound, and recording a synthetic "shh" kept the noise and filter settings.
+
+### Session 10: The sound map: drawing, my real voice, and the Rebuild tab (Nov 16, 2026)
+**Chat:** "Frequency waveform synthesizer"
+
+**Prompt 1:**
+> There are some additions we need to make to our app:
+>
+> I would like a 2d xy plane where I can record a sound and arbitrarily place a point for that sound. I want to be able to put points on different parts of the plane and have effective interpellation between the different sounds placed and recorded. I also want it to be able to have a full drawing feature where I can draw something such as a line and associate a recorded sound with it does that make sense?
+
+**What Claude produced:** Three ways a line could hold a sound (A: the line is the sound's area; B: the line blends between two sounds; C: the line is a path to play) and a question about where it should live.
+
+**Prompt 2:**
+> lets upgrade morph and use A + C
+
+**What Claude produced:** Morph upgraded into a sound map: sounds placed as points or drawn lines, a path that can be played, tools to move and erase, undo, and a sharp/smooth blend slider. The map is saved in the browser.
+
+**Prompt 3:**
+> The interface is too confusing for users to use. I need this to be super simple and straight forward, there should be one xy plane present, a drawing icon tool that I can click on to use an eraser icon to use do you know understand what I'm getting at? You are making things too complicated. This should be easy enough for a 10 yr old to use and understand
+
+**What Claude produced:** A plan for one plane and a row of tool buttons, with two questions: simplify only Morph or the whole app, and whether to keep the path.
+
+**Prompt 4:**
+> I hate the emoji's thats so ugly, please use simple clean icons. Only simplify the morph page and keep play the path
+
+**What Claude produced:** The Morph page reduced to one plane and six buttons with simple line icons and one-word labels (Listen, Record, Draw, Path, Play, Erase), and one plain hint under the plane. The other controls were removed from this page.
+
+**Prompt 5:**
+> I want it to use my actual voice under the recording, why are you using an artificially manufactured version of the audio I record?
+
+**What Claude produced:** An explanation: the assignment asked for the vowels to be reconstructed from their fundamental and harmonics, which is why the sound was rebuilt with sine waves. Claude proposed playing the real recordings instead, pitch-shifted to meet between sounds, with a switch to keep the rebuilt version.
+
+**Prompt 6:**
+> yes please
+
+**What Claude produced:** Morph now plays the real recordings. On a dot or line, the recording plays unchanged. In between, the recordings play together, each sped up or slowed down to reach the blended pitch, and mixed by distance. Recordings are saved in the browser so they survive a refresh, and Morph stopped picking up Build's noise and filter settings.
+
+**Prompt 7:**
+> Its still not quite where we cant it to be. First of all the audio is still artificial and preset? Even when I try to record other audios it only picks them up as the ah sound. I want it to be able to work on my pure voice audio only and be able to interpolate and then regenerate artificially in another tab
+
+**What Claude produced:** Claude found that the real-voice update had not been merged yet, so the live site was still the rebuilt version, and that the made-up example vowels on the plane were being blended with my recordings. Morph now uses only my own recordings, and a new **Rebuild** tab plays the same map regenerated artificially from pitch and harmonics.
+
+**Prompt 8:**
+> ok plain, simple, basic:
+> I start drawing, my audio gets records and is put in that respective area of the plane. If I draw a dot the audio stays as the date, if I draw a line the audio goes through that line or sine wave I draw. Basically the audio should not record unless I am drawing and the audio should only be associated with my voice. Does that make sense? Different audios on different parts of the plane get interpolated.
+
+**What Claude produced:** A short restatement of the design and two questions: whether a line's recording runs from start to stop, and whether to keep the path.
+
+**Prompt 9:**
+> I meant from where it starts to where it stops yes and just make it as simple as possible, you tend to overcomplicate
+
+**What Claude produced:** The Morph page with three buttons: **Draw** records only while I press and draw (a tap makes a dot; a drag makes a line with the recording laid along it from where I started to where I stopped), **Listen** plays a dot's recording or, on a line, the part recorded at that spot, with recordings mixing in between, and **Erase**.
+
+**How I tested it:**
+Me: [e.g., merged the pull requests, drew dots and lines while saying different vowels, listened along the lines and between them, tried the Rebuild tab.]
+Claude's checks: in a headless browser with a fake microphone, Claude watched the audio players directly. My recording played at its original speed (rate 1.000) on its own dot, and Rebuild used no recordings at all. With two recordings (an "ah" found at 330 Hz and an "ee" found at 240 Hz), halfway between them both shifted to meet at 281 Hz, 50/50. On a drawn line, its start, middle and end played 0.00 s, 1.28 s and 2.67 s of its 2.79-second recording. Nothing was recorded unless Draw was pressed, and drawings and recordings survived a refresh.
+
+### Session 11: Steering the map with my hand (Nov 16 to Nov 17, 2026)
+**Chat:** "Frequency waveform synthesizer"
+
+**Prompt 1:**
+> Ok we have one more thing we have to work on, this is the prompt I received from my mentor, please ask me questions to help you clairfiy:
+>
+> "3-Go from the 2d xy map to a map that uses sensors (the camera or the phone accelerometer), pick two dimensions of those sensors. For example the angles of two joints or two angles of the accelerometer. Try not to pick xy for the camera work. "
+
+**What Claude produced:** Four questions: which sensor, which two angles, how sounds get placed, and where the feature should live.
+
+**Prompt 2:**
+> What if we did just our hand straight up and bending at the kuncles being a second angle?
+
+**What Claude produced:** A definition of the two angles: the hand's tilt from straight up (left to right), and the bend at the knuckles from an open hand to a fist (up and down).
+
+**Prompt 3:**
+> Yes lets build!
+
+**What Claude produced:** A Finger / Hand switch on the Morph page. In Hand mode the camera tracks one hand and a small preview shows the tracked joints and both angles. To add a sound, I hold a pose and press Record (or the space bar) and sing; holding still makes a dot and moving my hand makes a line. In Listen, the sound follows my hand.
+
+**How I tested it:**
+Me: [e.g., merged the pull request, switched to Hand, recorded sounds at different hand poses and listened by moving my hand.]
+Claude's checks: the angle maths was tested with made-up hand shapes (straight up and open, leaning right 30°, leaning left 45°, a fist, half bent), and each landed where expected on the plane. The whole flow was tested by feeding hand positions directly into the app with a fake microphone: a dot recorded with the Record button, a line with the space bar, and listening on the dot played that recording unchanged. The live hand tracker could not be tested in Claude's sandbox (no internet access to it and no real hand); Claude confirmed the tracker file exists online.
+
+**Follow-up questions in this session** (Nov 17; explanations, no code changes):
+> what is the x and y axis is one pitch and the other frequency?
+
+> so the hand motion it self doesnt record sound or it does?
+
+**What Claude produced:** Explanations: neither axis is pitch or frequency; in Finger mode the axes are only positions, and in Hand mode they are the two hand angles. Pitch comes from the recordings placed on the plane. Moving the hand never records on its own: the voice is recorded only between Record and Stop, and the camera image is never saved.
+
+**How I tested it:**
+Me: [add anything you checked after these answers].
+
+### Session 12: Axes on the plane, and how pitch works (Nov 23, 2026)
+**Chat:** "Frequency waveform synthesizer"
+
+**Prompt 1:**
+> can you make sure the 2d maps have an xy axis
+
+**What Claude produced:** An x axis along the bottom and a y axis up the left of the plane (on Morph and Rebuild), with arrows, tick marks and values, and y increasing upward. In Finger mode both axes go from 0 to 100. In Hand mode x is hand tilt from −45° to +45° and y is knuckle bend from 0° (open hand) to 80° (fist), so an open hand now sits at the bottom and a fist at the top.
+
+**How I tested it:**
+Me: [e.g., merged the pull request and checked the axes in Finger and Hand mode.]
+Claude's checks: clicks and drawings still landed exactly where placed with the new layout, recording and listening worked as before, and the axes fit at phone width and in dark mode.
+
+**Follow-up questions in this session** (explanations, no code changes):
+> How does work with pitch
+
+**What Claude produced:** An explanation of pitch on the map: each recording's pitch is measured when it is made, and in between recordings the pitches are blended on a musical scale (for example, halfway between 330 Hz and 240 Hz is about 281 Hz). Morph reaches that pitch by playing each recording slightly faster or slower; Rebuild makes it with sine waves at that pitch and its multiples. Sounds with no pitch, like "shh", do not change the pitch.
+
+**How I tested it:**
+Me: [add anything you checked after this answer].
+
+### Session 13: Planning the next steps (Dec 1, 2026)
+**Chat:** "Frequency waveform synthesizer"
+
+**Prompt 1:**
+> what do the numbers on the axis even refer to? also I wan't on option to add my own recording to the plane but also the ultimate goal is for my hand gesture to create the sound do you understand where I am coming from? So a feature where I can record and associate a sound with my recording and then a feature where based on tilt and angle of my hand we associate those with sounds and can create a sound through that
+
+**Prompt 2:**
+> ok the next thing we need to go into actually is sound from facial movement lets discuss this
+
+**What Claude produced:** No code changes. An explanation of the axis numbers (positions in Finger mode, angles in degrees in Hand mode), and a proposal to rebuild the Morph page around two steps: Teach (hold a hand pose and record, or attach a recording I already have) and Play (move my hand to create the sound), with two questions. For facial movement, three ideas: the face steering the map like the hand, the mouth shape setting the vowel live (jaw open and lip rounding) with eyebrows setting pitch, or the face as a simple instrument controller, with questions about my mentor's prompt and where it should live.
+
+**How I tested it:**
+Me: [e.g., read the proposals and chose what to build next.]
 
 ---
 
